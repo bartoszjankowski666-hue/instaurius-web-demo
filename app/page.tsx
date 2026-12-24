@@ -3,6 +3,7 @@ import { evaluateGate } from "../lib/decisionGate";
 const examples = [
   { label: "Alle Nachweise bestätigt", states: ["VERIFIED", "VERIFIED"] as const },
   { label: "Nachweis fehlt", states: ["VERIFIED", "MISSING"] as const },
+  { label: "Keine Nachweise vorhanden", states: [] as const },
   { label: "Widersprüchliche Nachweise", states: ["VERIFIED", "CONFLICTING"] as const },
 ];
 
@@ -23,7 +24,7 @@ export default function HomePage() {
           return (
             <article className="card" key={example.label}>
               <h2>{example.label}</h2>
-              <p>{example.states.join(" · ")}</p>
+              <p>{example.states.length ? example.states.join(" · ") : "Keine Daten"}</p>
               <strong>{result.status}</strong>
               <small>{result.reason}</small>
             </article>

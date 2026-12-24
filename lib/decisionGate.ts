@@ -6,11 +6,14 @@ export type GateDecision =
   | { status: "UNKNOWN"; reason: "REQUIRED_EVIDENCE_MISSING" };
 
 export function evaluateGate(states: EvidenceState[]): GateDecision {
-  if (states.some((state) => state === "CONFLICTING")) {
+  if (!Array.isArray(states) || states.length === 0) {
+    return { status: "UNKNOWN", reason: "REQUIRED_EVIDENCE_MISSING" };
+  }
+  if (states.includes("CONFLICTING")) {
     return { status: "BLOCK", reason: "CONFLICTING_EVIDENCE" };
   }
 
-  if (states.some((state) => state === "MISSING")) {
+  if (Array.from(states).some((state) => state !== "VERIFIED")) {
     return { status: "UNKNOWN", reason: "REQUIRED_EVIDENCE_MISSING" };
   }
 
